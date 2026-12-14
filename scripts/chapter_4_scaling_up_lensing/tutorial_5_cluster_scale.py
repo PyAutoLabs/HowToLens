@@ -466,8 +466,12 @@ af.ModelPlotter(model).figure()
 """
 __Analysis + Factor Graph__
 
-We create one `AnalysisPoint` for each source's dataset. Each analysis evaluates how well the same cluster mass
-model explains that source's observed multiple-image positions.
+We create one `AnalysisPoint` for each source's dataset with `al.AnalysisPoint.list_from`. Each analysis evaluates
+how well the same cluster mass model explains that source's observed multiple-image positions.
+
+`list_from` also lets the analyses share their ray-tracing: the lens model is traced once for every source's
+observed positions, rather than once per source. The compiled likelihood therefore does not grow with the number of
+multiple-image systems, which matters for a real cluster with dozens of them.
 
 We select `FitPositionsSourceSolved`, which:
 
@@ -490,14 +494,11 @@ Assuming the datasets are conditionally independent given that model, the total 
 their individual log likelihoods. The shared parameters are sampled once, with every source contributing
 constraints through its own positions and redshift.
 """
-analysis_list = [
-    al.AnalysisPoint(
-        dataset=dataset,
-        solver=solver,
-        fit_positions_cls=al.FitPositionsSourceSolved,
-    )
-    for dataset in dataset_list
-]
+analysis_list = al.AnalysisPoint.list_from(
+    dataset_list=dataset_list,
+    solver=solver,
+    fit_positions_cls=al.FitPositionsSourceSolved,
+)
 
 analysis_factor_list = [
     af.AnalysisFactor(prior_model=model, analysis=analysis)
