@@ -671,7 +671,7 @@ galaxy's redshift and a cosmology: a model of the Universe's
 expansion that relates redshifts to distances.
 
 Our tracer already has a cosmology. Unless we supply another,
-it uses the Planck 2015 cosmology.
+it uses the Planck 2018 cosmology.
 
 Let's calculate how many kiloparsecs correspond to one arcsecond
 at the redshifts of our lens and source.

@@ -195,8 +195,9 @@ The spherical `dPIEMassSph` profile uses the parameter convention of the lens-mo
   giving a singular central profile.
 - `r_cut`: the truncation scale in arcseconds. The density steepens smoothly around this scale, giving a finite
   total mass. It is not a sharp boundary beyond which the mass vanishes.
-- `redshift_object`, `redshift_source`, `H0` and `Om0`: the redshifts and cosmological parameters used to
-  convert the physical normalization into lensing quantities. We hold them fixed in this tutorial.
+- `redshift_object` and `redshift_source`: the redshifts used to convert the physical normalization into lensing
+  quantities. We hold them fixed in this tutorial. The conversion also needs a cosmology, which the profile takes
+  from the tracer or analysis it is used in.
 
 We create two profiles with the same `sigma` and zero core radius, but different truncation scales: 8.0" and
 1000.0".
@@ -414,8 +415,6 @@ for centre in member_centres:
     mass.r_cut = 10.0  # truncation fixed at a fiducial radius
     mass.redshift_object = 0.5
     mass.redshift_source = 1.0
-    mass.H0 = 67.66  # pinned: model constants, not parameters to sample
-    mass.Om0 = 0.30966
 
     member_list.append(af.Model(al.Galaxy, redshift=0.5, bulge=bulge, mass=mass))
 
@@ -656,8 +655,6 @@ for centre, luminosity in zip(member_centres, luminosity_list):
     mass.r_cut = r_cut_ref * luminosity_ratio**0.7
     mass.redshift_object = 0.5
     mass.redshift_source = 1.0
-    mass.H0 = 67.66
-    mass.Om0 = 0.30966
 
     member_list.append(af.Model(al.Galaxy, redshift=0.5, bulge=bulge, mass=mass))
 

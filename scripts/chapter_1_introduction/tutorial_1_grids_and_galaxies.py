@@ -666,11 +666,11 @@ So far, we have described positions and sizes in arcseconds: angles measured on 
 galaxy’s size in kiloparsecs, we need its distance.
 
 A cosmological model relates the galaxy’s redshift to the distance used for this conversion. Here we use
-`Planck15`, a cosmology based on measurements from the Planck satellite.
+`Planck18`, a cosmology based on measurements from the Planck satellite.
 
 The code below calculates how many kiloparsecs correspond to one arcsecond at our galaxy’s redshift of 0.5.
 """
-cosmology = al.cosmo.Planck15()
+cosmology = al.cosmo.Planck18()
 
 kpc_per_arcsec = cosmology.kpc_per_arcsec_from(redshift=galaxy.redshift)
 

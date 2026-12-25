@@ -332,7 +332,8 @@ Their centres, redshifts and zero core radii retain the values supplied by the c
 tutorial, `sigma` uses the Lenstool profile convention and is not automatically identical to a measured stellar
 velocity dispersion.
 
-We explicitly fix `H0` and `Om0`, because this example assumes a cosmology rather than attempting to infer it.
+We do not input a cosmology to any profile. They all use that of the analysis, which is `Planck18` by default, because
+this example assumes a cosmology rather than attempting to infer it.
 
 The prior ranges below are choices for this simulated example. For real data, they should reflect the system
 being studied, and results near their boundaries warrant further inspection.
@@ -342,8 +343,6 @@ for name in ("lens_0", "lens_1"):
         lower_limit=50.0, upper_limit=600.0
     )
     galaxy_models[name].mass.r_cut = af.UniformPrior(lower_limit=2.0, upper_limit=40.0)
-    galaxy_models[name].mass.H0 = 67.66
-    galaxy_models[name].mass.Om0 = 0.30966
 
 """
 The shared dark matter halo receives a free `mass_at_200` parameter, expressed in solar masses.
@@ -423,8 +422,6 @@ for centre, luminosity in zip(
     mass.r_cut = scaling_r_cut_ref_fixed * luminosity_ratio**scaling_rcut_exponent
     mass.redshift_object = redshift_lens
     mass.redshift_source = max(source_redshifts)
-    mass.H0 = 67.66
-    mass.Om0 = 0.30966
 
     scaling_galaxies_list.append(af.Model(al.Galaxy, redshift=redshift_lens, mass=mass))
 
