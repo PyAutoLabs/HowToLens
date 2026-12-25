@@ -301,7 +301,7 @@ Our example combines four types of component:
 - **Ten scaling-relation members:** their positions and core radii are fixed. Their velocity-dispersion
   normalizations depend on one shared `sigma_ref`; their truncation radii follow a fixed luminosity prescription.
   This population contributes **one parameter**.
-- **One shared dark matter halo:** an `NFWMCRLudlowSph` profile with fixed centre and free `mass_at_200`.
+- **One shared dark matter halo:** an `NFWM200Sph` profile with fixed centre and free `mass_at_200`.
   Its mass-concentration prescription supplies additional structure without an independent concentration
   parameter. It contributes **one parameter**.
 - **Two background sources:** `PointSolved` components whose source positions are solved within the selected
@@ -351,7 +351,7 @@ The shared dark matter halo receives a free `mass_at_200` parameter, expressed i
 This is the mass parameter of the NFW host component, not the sum of every mass component in our cluster model.
 The main galaxies and scaling-relation members contribute additional mass.
 
-The `NFWMCRLudlowSph` profile uses a prescribed mass-concentration relation, so changing the halo mass also changes
+The `NFWM200Sph` profile uses a prescribed mass-concentration relation, so changing the halo mass also changes
 its associated profile structure. We do not fit concentration independently here.
 
 We use a log-uniform prior from $10^{14.5}$ to $10^{16}$ solar masses, assigning equal prior weight to equal

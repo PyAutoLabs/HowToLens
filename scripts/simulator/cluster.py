@@ -22,7 +22,7 @@ __Contents__
 - **Grids:** The imaging grid (with adaptive over sampling) and a coarse visualization grid.
 - **Main Lens Galaxies:** The 2 individually-modelled cluster members, each a `SersicSph` light and `dPIEMassSph` mass.
 - **Scaling Member Galaxies:** 10 lower-mass members whose masses derive from a luminosity-mass scaling relation.
-- **Host Dark Matter Halo:** A standalone `NFWMCRLudlowSph` halo with `mass_at_200 = 10^15.3`.
+- **Host Dark Matter Halo:** A standalone `NFWM200Sph` halo with `mass_at_200 = 10^15.3`.
 - **Source Galaxies:** The 2 multi-plane background sources, each a `SersicCore` light + a `Point` component.
 - **Ray Tracing:** Combine all galaxies into a single multi-plane `Tracer`.
 - **Point Solver:** Solve the lens equation for the image-plane multiple-image positions of each source.
@@ -40,7 +40,7 @@ This script simulates a 'cluster-scale' strong lens where:
 
  - The 2 main lens galaxies have `SersicSph` light profiles and `dPIEMassSph` mass profiles.
  - The 10 scaling-tier member galaxies have `dPIEMassSph` masses set by a luminosity-mass scaling relation.
- - The cluster's dark matter halo is a standalone `NFWMCRLudlowSph` profile.
+ - The cluster's dark matter halo is a standalone `NFWM200Sph` profile.
  - The 2 source galaxies have `SersicCore` light profiles and `Point` components at z = 1.0 and z = 2.0.
 
 __Start Here Notebook__
@@ -255,12 +255,12 @@ for centre, luminosity in zip(scaling_galaxies_centres, scaling_galaxies_luminos
 __Host Dark Matter Halo__
 
 A standalone galaxy holding the cluster's dark matter halo. It has no light profile — it sits in the
-tracer solely to contribute mass. `NFWMCRLudlowSph` is parameterised by the physical halo mass within
+tracer solely to contribute mass. `NFWM200Sph` is parameterised by the physical halo mass within
 r_200 (`mass_at_200 = 10^15.3`, ~2 x 10^15 solar masses) and the redshifts; its concentration follows
 from a concentration-mass relation. The `redshift_source` is anchored to the *furthest* source
 (z = 2.0), the multi-plane convention used throughout (deflections are normalized to the final plane).
 """
-host_halo = al.mp.NFWMCRLudlowSph(
+host_halo = al.mp.NFWM200Sph(
     centre=host_halo_centre,
     mass_at_200=10**15.3,
     redshift_object=redshift_lens,
