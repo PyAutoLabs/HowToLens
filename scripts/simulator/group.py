@@ -151,7 +151,7 @@ a factor 2.07 ** 0.7 = 1.67 larger (13.3" vs 8.0").
 
 The `dPIEMassSph` profile is parameterized in Lenstool's native convention -- `sigma` (fiducial velocity
 dispersion, km/s), `r_core` and `r_cut` (arcsec) -- and converts these to a lensing strength internally using
-the object/source redshifts and cosmology (`H0` / `Om0`, which default to Planck-like values).
+the object/source redshifts and the cosmology of the tracer (`Planck18` by default).
 """
 member_galaxy_0 = al.Galaxy(
     redshift=0.5,
